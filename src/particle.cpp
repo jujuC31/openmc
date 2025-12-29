@@ -80,6 +80,11 @@ void Particle::create_secondary(
   bank.time = time();
 
   n_bank_second() += 1;
+
+  // Transmission of origin data
+  p_new.E_birth_ = this->E_birth_;		        
+  p_new.w_birth_ = this->w_birth_;		        
+  p_new.source_band_index_ = this->source_band_index_;  
 }
 
 void Particle::from_source(const SourceSite* src)

@@ -106,6 +106,13 @@ public:
 
   //! create a particle restart HDF5 file
   void write_restart() const;
+
+  //==========================================================================
+    // Data for Green functions    
+    double E_birth_;	      //!< Emission energy (E')
+    double w_birth_;	      //!< Emission weight (w')
+    int source_band_index_;   //!< Spatial birth area index (Z')
+
 };
 
 //============================================================================

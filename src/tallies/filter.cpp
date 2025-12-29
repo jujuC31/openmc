@@ -112,6 +112,8 @@ Filter* Filter::create(const std::string& type, int32_t id)
 {
   if (type == "azimuthal") {
     return Filter::create<AzimuthalFilter>(id);
+  } else if (type == "birth_energy") {
+    return Filter::create<BirthEnergyFilter>(id);
   } else if (type == "cell") {
     return Filter::create<CellFilter>(id);
   } else if (type == "cellborn") {

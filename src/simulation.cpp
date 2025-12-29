@@ -487,6 +487,15 @@ void initialize_history(Particle& p, int64_t index_source)
     auto site = sample_external_source(&seed);
     p.from_source(&site);
   }
+
+// --- MODIFICATION FOR GREEN BANDS ---
+  p.E_birth_ = p.E();            // Initial energy stored
+  p.w_birth_ = p.wgt();          // Initial weight stored
+  
+  // Spatial index (Z'): cell where is the particle
+  p.source_band_index_ = p.coord_[0].cell; 
+  // --- END MODIFICATION ---
+
   p.current_work() = index_source;
 
   // set identifier for particle
